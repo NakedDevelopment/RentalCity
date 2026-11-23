@@ -35,3 +35,17 @@ mtime_ms = 1792474006923
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:5844c47c-1391-404d-b4a9-e9631aee074e/13ebdccc-6229-4026-96b3-600e2733a245/4b816f99-dda2-4ea5-97b3-e8d47c885d62"
 storage_version_token = "1792474048307947"
 content_type = "text/csv"
+
+[[outputs]]
+id = "R8udqtGdzeE3a5XkJ-6Jt"
+uri = "file://generated-artifacts/listing-address-fix-proposal.csv"
+type = "table"
+title = "Listing address fix proposal — 29 listings"
+description = "Read-only review: two verified formatting-only corrections and 27 unverified rows. No listing changes or RentCast calls."
+logical_id = "89c90cad-9bdd-4144-b3d9-d81cb7cf9426"
+content_hash = "sha256:96b31e7660da29446a67c34bc39ae1b1161112cb3710371734413ccac6a1e5e8"
+size = 11070
+mtime_ms = 1795459053809
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:5844c47c-1391-404d-b4a9-e9631aee074e/89c90cad-9bdd-4144-b3d9-d81cb7cf9426/9a876e4e-db82-486a-aa64-460560c191fe"
+storage_version_token = "1795459108011525"
+content_type = "text/csv"
