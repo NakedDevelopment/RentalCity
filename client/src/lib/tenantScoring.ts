@@ -74,6 +74,15 @@ function scoreFromChoice(questionId: TenantQuestionId, answers: TenantAnswers): 
   return choice ? choice.score : null
 }
 
+/** Weights for the 0–100 tenant score. The rent-score breakdown reads these too. */
+export const TENANT_SCORE_WEIGHTS = {
+  affordability: 0.35,
+  stability: 0.25,
+  paymentRisk: 0.25,
+  lifestyle: 0.1,
+  spaceFit: 0.05,
+} as const
+
 // Higher is safer / better in all dimensions
 export function scoreTenantDimensions(
   answers: TenantAnswers,
@@ -126,11 +135,11 @@ export function scoreTenantDimensions(
 
   // Overall (0–100) using suggested weights
   const overall0to1 =
-    0.35 * (affordability / 10) +
-    0.25 * (stability / 10) +
-    0.25 * (paymentRisk / 10) +
-    0.1 * (lifestyle / 10) +
-    0.05 * (spaceFit / 10)
+    TENANT_SCORE_WEIGHTS.affordability * (affordability / 10) +
+    TENANT_SCORE_WEIGHTS.stability * (stability / 10) +
+    TENANT_SCORE_WEIGHTS.paymentRisk * (paymentRisk / 10) +
+    TENANT_SCORE_WEIGHTS.lifestyle * (lifestyle / 10) +
+    TENANT_SCORE_WEIGHTS.spaceFit * (spaceFit / 10)
 
   const overall = Math.round(overall0to1 * 100)
 

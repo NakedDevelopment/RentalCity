@@ -10,6 +10,7 @@ import {
   normalizeRentScoreDimension,
   type RentScoreDimensions,
 } from '../../../shared/rentScore'
+import { TENANT_SCORE_WEIGHTS } from './tenantScoring'
 
 export {
   landlordTenantProfileRentScore,
@@ -44,13 +45,16 @@ export function computeTenantRentScoreFromDimensions(dimensions: TenantRentScore
   return computeRentScore(dimensions)
 }
 
-/** Bar weights in the score breakdown UI (matches Your Matches dialog; sum = 1). */
+/**
+ * Bar weights in the rent-score breakdown. `risk` is payment risk and `policy`
+ * is space fit; both come from TENANT_SCORE_WEIGHTS, which the score formula uses.
+ */
 export const TENANT_RENT_SCORE_BREAKDOWN_WEIGHTS: Record<keyof TenantRentScoreDimensions, number> = {
-  affordability: 0.35,
-  stability: 0.25,
-  risk: 0.2,
-  lifestyle: 0.1,
-  policy: 0.1,
+  affordability: TENANT_SCORE_WEIGHTS.affordability,
+  stability: TENANT_SCORE_WEIGHTS.stability,
+  risk: TENANT_SCORE_WEIGHTS.paymentRisk,
+  lifestyle: TENANT_SCORE_WEIGHTS.lifestyle,
+  policy: TENANT_SCORE_WEIGHTS.spaceFit,
 }
 
 export const TENANT_RENT_SCORE_BREAKDOWN_ROWS: {
