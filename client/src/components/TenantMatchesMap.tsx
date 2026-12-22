@@ -288,7 +288,7 @@ export function TenantMatchesMap({
       >
           {showMap ? (
           <div
-            className="relative min-h-[300px] w-full shrink-0 overflow-hidden md:h-full md:min-h-0 md:w-[60%] md:shrink"
+            className="relative isolate z-0 min-h-[300px] w-full shrink-0 overflow-hidden md:h-full md:min-h-0 md:w-[60%] md:shrink"
             style={mapHeight ? { height: mapHeight, flexBasis: mapHeight } : undefined}
           >
             <MapContainer
