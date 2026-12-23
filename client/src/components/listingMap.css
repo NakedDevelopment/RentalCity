@@ -4,6 +4,10 @@
   font-family: Inter, sans-serif;
   background: #e7eef6;
   border-radius: inherit;
+  /* Keep Leaflet pane z-indexes (200-1000) inside the map so page pop-ups stay above it. */
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
 }
 
 .listing-price-pin {
